@@ -54,7 +54,7 @@ public class AttendanceController {
         LocalDateTime from = fromDate.atStartOfDay();
         LocalDateTime to = toDate.atTime(23, 59, 59);
 
-        // Sorting by clock-in time descending by default
+        // Enforce pagination with default sorting by clock-in time descending (LF-203)
         Pageable pageable = PageRequest.of(page, size, Sort.by("clockInTime").descending());
         Page<AttendanceLog> logPage = attendanceService.getAttendanceHistory(workerId, from, to, pageable);
 

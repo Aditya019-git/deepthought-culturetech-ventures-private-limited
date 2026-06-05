@@ -23,6 +23,7 @@ public interface AttendanceLogRepository extends JpaRepository<AttendanceLog, Lo
     List<AttendanceLog> findAllActiveFromDb();
 
     // Paginated history of worker logs - N+1 query resolved via @EntityGraph (LF-203)
+    // Using EntityGraph forces Hibernate to perform an SQL JOIN, fetching the worker and site in one query.
     @EntityGraph(attributePaths = {"worker", "site"})
     @Query("SELECT al FROM AttendanceLog al WHERE al.worker.id = :workerId AND al.clockInTime >= :from AND al.clockInTime <= :to")
     Page<AttendanceLog> findByWorkerIdAndClockInTimeBetween(
