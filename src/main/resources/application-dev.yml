@@ -1,9 +1,12 @@
 spring:
   datasource:
-    url: jdbc:postgresql://${DB_HOST:localhost}:5432/${DB_NAME:postgres}
-    username: ${DB_USER:postgres}
-    password: ${DB_PASSWORD:password}
+    url: jdbc:postgresql://aws-1-ap-northeast-1.pooler.supabase.com:5432/postgres
+    username: postgres.sbijbggppgxpvkovjtcq
+    password: dt@Aditya6565
   data:
     redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
+      host: saved-blowfish-78285.upstash.io
+      port: 6379
+      password: gQAAAAAAATHNAAIgcDJ1N2Q0OTkwMDJhZmU0ZmRmODA4YmQ0ZjczMjQ4ZDVhYg
+      ssl:
+        enabled: true

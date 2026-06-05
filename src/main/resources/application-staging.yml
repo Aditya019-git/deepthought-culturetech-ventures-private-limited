@@ -1,9 +1,9 @@
 spring:
   datasource:
     # Using Supabase Connection Pooler URL (port 6543 with PgBouncer)
-    url: jdbc:postgresql://${DB_HOST:localhost}:6543/${DB_NAME:postgres}?prepareThreshold=0
-    username: ${DB_USER:postgres}
-    password: ${DB_PASSWORD:password}
+    url: jdbc:postgresql://aws-1-ap-northeast-1.pooler.supabase.com:6543/postgres?prepareThreshold=0
+    username: postgres.sbijbggppgxpvkovjtcq
+    password: dt@Aditya6565
     hikari:
       # Shorten max lifetime to be below Supabase's idle timeout threshold (LF-205)
       max-lifetime: 300000 # 5 minutes (300,000 ms)
@@ -13,5 +13,8 @@ spring:
       maximum-pool-size: 20
   data:
     redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
+      host: saved-blowfish-78285.upstash.io
+      port: 6379
+      password: gQAAAAAAATHNAAIgcDJ1N2Q0OTkwMDJhZmU0ZmRmODA4YmQ0ZjczMjQ4ZDVhYg
+      ssl:
+        enabled: true
