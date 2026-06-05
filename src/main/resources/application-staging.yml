@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    # Using Supabase Connection Pooler URL (port 6543 with PgBouncer)
+    url: jdbc:postgresql://${DB_HOST:localhost}:6543/${DB_NAME:postgres}?prepareThreshold=0
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:password}
+    hikari:
+      # Shorten max lifetime to be below Supabase's idle timeout threshold (LF-205)
+      max-lifetime: 300000 # 5 minutes (300,000 ms)
+      # Keep alive to keep connections active
+      keepalive-time: 30000 # 30 seconds (30,000 ms)
+      minimum-idle: 2
+      maximum-pool-size: 20
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}

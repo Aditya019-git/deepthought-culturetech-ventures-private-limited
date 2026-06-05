@@ -1,0 +1,33 @@
+spring:
+  profiles:
+    active: dev
+  data:
+    redis:
+      connect-timeout: 2000ms
+      timeout: 1000ms
+      lettuce:
+        shutdown-timeout: 100ms
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+app:
+  security:
+    cors:
+      allowed-origins:
+        - "http://localhost:3000"
+
+# Disable Redis health indicator to ensure app is reported UP even if Redis is down (LF-202)
+management:
+  health:
+    redis:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,info
